@@ -3,3 +3,6 @@
 *.tar.gz
 # proprietary prebuilt libraries (one is 491MB, over GitHub's limit)
 wlib-mbe-sql-share/vendor/lib/
+
+# earlier matrix results synced from llama.local (multi-GB)
+wlib-mbe-sql-share/results/

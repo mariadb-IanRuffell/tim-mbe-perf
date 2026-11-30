@@ -1,0 +1,2 @@
+Rate: unthrottled, achieved 2697.5 ops/s
+client_cpu user=35.936 sys=85.969 real=603.060

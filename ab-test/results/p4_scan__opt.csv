@@ -1,0 +1,3 @@
+pattern,clients,rate_target,wall_s,ops,ops_per_s,ok,miss,race,err,late,rows,svc_mean_us,svc_p50_us,svc_p90_us,svc_p99_us,svc_p999_us,svc_max_us,sched_mean_us,sched_p50_us,sched_p99_us,sched_max_us
+p4 scan,10,0.0,600.000,17963288,29938.80,17963288,0,0,0,0,1796328800,305.11,294.91,425.98,491.52,786.43,5582.80,305.14,294.91,491.52,5582.84
+total,10,0.0,600.000,17963288,29938.80,17963288,0,0,0,0,1796328800,305.11,294.91,425.98,491.52,786.43,5582.80,305.14,294.91,491.52,5582.84

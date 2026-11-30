@@ -1,0 +1,52 @@
+2026-11-18 09:45:55 == A/B start: clients=10 duration=600s db=12.3.3-MariaDB-ubu2404 flush=1
+2026-11-18 09:45:55 start p1_peek__orig: clients=10 mix=p1=1 rate=0 duration=600s load=2.90 4.03 3.11
+2026-11-18 09:56:11 done  p1_peek__orig: 290651.3 ops/s, 0 errors
+2026-11-18 09:56:21 start p1_peek__opt: clients=10 mix=p1=1 rate=0 duration=600s load=8.99 9.96 7.05
+2026-11-18 10:06:45 done  p1_peek__opt: 299374.6 ops/s, 0 errors
+2026-11-18 10:06:55 start p2_upsert__opt: clients=10 mix=p2=1 rate=0 duration=600s load=9.88 10.67 8.93
+2026-11-18 10:17:11 done  p2_upsert__opt: 3646.0 ops/s, 0 errors
+2026-11-18 10:17:21 start p2_upsert__orig: clients=10 mix=p2=1 rate=0 duration=600s load=1.20 3.26 5.94
+2026-11-18 10:27:40 done  p2_upsert__orig: 3728.7 ops/s, 0 errors
+2026-11-18 10:27:50 start p5_altkey__orig: clients=10 mix=p5=1 rate=0 duration=600s load=1.35 1.87 3.87
+2026-11-18 10:38:06 done  p5_altkey__orig: 3733.9 ops/s, 0 errors
+2026-11-18 10:38:16 start p5_altkey__opt: clients=10 mix=p5=1 rate=0 duration=600s load=3.68 3.06 3.40
+2026-11-18 10:48:41 done  p5_altkey__opt: 3748.9 ops/s, 0 errors
+2026-11-18 10:48:51 start p4_scan__opt: clients=10 mix=p4=1 rate=0 duration=600s load=1.11 1.79 2.59
+2026-11-18 10:59:07 done  p4_scan__opt: 29938.8 ops/s, 0 errors
+2026-11-18 10:59:17 start p4_scan__orig: clients=10 mix=p4=1 rate=0 duration=600s load=9.16 9.45 6.51
+2026-11-18 11:07:22 FAILED p4_scan__orig rc=1
+2026-11-18 11:07:22 retry p4_scan/orig in 30s
+2026-11-18 11:07:52 start p4_scan__orig: clients=10 mix=p4=1 rate=0 duration=600s load=7.52 8.93 7.64
+2026-11-18 11:08:00 FAILED setup p4_scan__orig
+2026-11-18 11:08:10 start mix12_max__orig: clients=10 mix=p1=7,p2=45,p5=45,p4=3 rate=0 duration=600s load=8.18 9.00 7.69
+2026-11-18 11:08:12 FAILED setup mix12_max__orig
+2026-11-18 11:08:12 retry mix12_max/orig in 30s
+2026-11-18 11:08:42 start mix12_max__orig: clients=10 mix=p1=7,p2=45,p5=45,p4=3 rate=0 duration=600s load=8.84 9.06 7.75
+2026-11-18 11:08:45 FAILED setup mix12_max__orig
+2026-11-18 11:08:55 start mix12_max__opt: clients=10 mix=p1=7,p2=45,p5=45,p4=3 rate=0 duration=600s load=8.53 8.99 7.75
+2026-11-18 11:09:00 FAILED setup mix12_max__opt
+2026-11-18 11:09:00 retry mix12_max/opt in 30s
+2026-11-18 11:09:30 start mix12_max__opt: clients=10 mix=p1=7,p2=45,p5=45,p4=3 rate=0 duration=600s load=6.58 8.45 7.61
+2026-11-18 11:09:30 FAILED setup mix12_max__opt
+2026-11-18 11:09:40 start mix12_paced__opt: clients=10 mix=p1=7,p2=45,p5=45,p4=3 rate=2000 duration=600s load=6.85 8.45 7.62
+2026-11-18 11:09:40 FAILED setup mix12_paced__opt
+2026-11-18 11:09:40 retry mix12_paced/opt in 30s
+2026-11-18 11:10:10 start mix12_paced__opt: clients=10 mix=p1=7,p2=45,p5=45,p4=3 rate=2000 duration=600s load=4.27 7.68 7.39
+2026-11-18 11:20:26 done  mix12_paced__opt: 1890.5 ops/s, 0 errors
+2026-11-18 11:20:36 start mix12_paced__orig: clients=10 mix=p1=7,p2=45,p5=45,p4=3 rate=2000 duration=600s load=0.91 1.91 4.31
+2026-11-18 11:30:55 done  mix12_paced__orig: 1895.0 ops/s, 0 errors
+2026-11-18 11:31:05 == A/B end (failed: )
+ALL_DONE
+2026-11-18 11:38:59 == extra start
+2026-11-18 11:38:59 start mix12_max__opt: clients=10 mix=p1=7,p2=45,p5=45,p4=3 duration=600s load=0.30 0.46 1.73 disk=26G
+2026-11-18 11:49:17 done  mix12_max__opt: 2697.5 ops/s, 0 errors
+2026-11-18 11:49:27 start mix12_max__orig: clients=10 mix=p1=7,p2=45,p5=45,p4=3 duration=600s load=1.29 1.46 1.67 disk=42G
+2026-11-18 11:59:53 done  mix12_max__orig: 2429.3 ops/s, 0 errors
+2026-11-18 12:00:03 start p4mem__orig: clients=10 mix=p4=1 duration=600s load=1.36 1.50 1.59 disk=42G
+2026-11-18 12:10:24 FAILED p4mem__orig rc=1 (first error: wlib-mbe-sql[7]-ERROR: Wed Nov 18 12:06:00 2026: my.c:453: mysql_stmt_execute failed (errno 2008): Client run out of memory)
+2026-11-18 12:10:36 start p4mem__opt: clients=10 mix=p4=1 duration=600s load=4.74 5.88 4.35 disk=42G
+2026-11-18 12:21:02 done  p4mem__opt: 30822.6 ops/s, 0 errors
+2026-11-18 12:21:12 start p4_scan__orig: clients=10 mix=p4=1 duration=240s load=9.02 9.28 7.01 disk=42G
+2026-11-18 12:25:30 done  p4_scan__orig: 27963.2 ops/s, 0 errors
+2026-11-18 12:25:30 == extra end
+EXTRA_DONE

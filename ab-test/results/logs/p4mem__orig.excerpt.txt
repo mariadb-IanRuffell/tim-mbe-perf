@@ -1,0 +1,60 @@
+mbeperf: file=mbeperf-my.mbe.ini rows=10000 clients=10 rate=unthrottled duration=600s warmup=2s
+mix: p4=100.0%  (scan-len=100 p2-new-pct=20 p5-lock=direct imsi-per-imei=3 seed=1 key-offset=0)
+wlib-mbe-sql[7]-ERROR: Wed Nov 18 12:06:00 2026: my.c:453: mysql_stmt_execute failed (errno 2008): Client run out of memory
+wlib-mbe-sql[7]-ERROR: Wed Nov 18 12:06:00 2026: cursor.c:136: SELECT query failed failed. Status = 46
+wlib-mbe-sql[7]-ERROR: Wed Nov 18 12:06:00 2026: mbe.c:426: MBE_READX: failed to advance the cursor. Error code: 46
+wlib-mbe-sql[7]-ERROR: Wed Nov 18 12:06:00 2026: my.c:453: mysql_stmt_execute failed (errno 2014): Commands out of sync; you can't run this command now
+wlib-mbe-sql[7]-ERROR: Wed Nov 18 12:06:00 2026: cursor.c:136: SELECT query failed failed. Status = 46
+wlib-mbe-sql[7]-ERROR: Wed Nov 18 12:06:00 2026: mbe.c:450: MBE_READX: failed to open cursor. Error code: 46
+wlib-mbe-sql[7]-ERROR: Wed Nov 18 12:06:00 2026: my.c:453: mysql_stmt_execute failed (errno 2014): Commands out of sync; you can't run this command now
+wlib-mbe-sql[7]-ERROR: Wed Nov 18 12:06:00 2026: cursor.c:136: SELECT query failed failed. Status = 46
+wlib-mbe-sql[7]-ERROR: Wed Nov 18 12:06:00 2026: mbe.c:450: MBE_READX: failed to open cursor. Error code: 46
+wlib-mbe-sql[7]-ERROR: Wed Nov 18 12:06:00 2026: my.c:453: mysql_stmt_execute failed (errno 2014): Commands out of sync; you can't run this command now
+wlib-mbe-sql[7]-ERROR: Wed Nov 18 12:06:00 2026: cursor.c:136: SELECT query failed failed. Status = 46
+wlib-mbe-sql[7]-ERROR: Wed Nov 18 12:06:00 2026: mbe.c:450: MBE_READX: failed to open cursor. Error code: 46
+wlib-mbe-sql[7]-ERROR: Wed Nov 18 12:06:00 2026: my.c:453: mysql_stmt_execute failed (errno 2014): Commands out of sync; you can't run this command now
+wlib-mbe-sql[7]-ERROR: Wed Nov 18 12:06:00 2026: cursor.c:136: SELECT query failed failed. Status = 46
+wlib-mbe-sql[7]-ERROR: Wed Nov 18 12:06:00 2026: mbe.c:450: MBE_READX: failed to open cursor. Error code: 46
+wlib-mbe-sql[7]-ERROR: Wed Nov 18 12:06:00 2026: my.c:453: mysql_stmt_execute failed (errno 2014): Commands out of sync; you can't run this command now
+wlib-mbe-sql[7]-ERROR: Wed Nov 18 12:06:00 2026: cursor.c:136: SELECT query failed failed. Status = 46
+wlib-mbe-sql[7]-ERROR: Wed Nov 18 12:06:00 2026: mbe.c:450: MBE_READX: failed to open cursor. Error code: 46
+wlib-mbe-sql[7]-ERROR: Wed Nov 18 12:06:00 2026: my.c:453: mysql_stmt_execute failed (errno 2014): Commands out of sync; you can't run this command now
+wlib-mbe-sql[7]-ERROR: Wed Nov 18 12:06:00 2026: cursor.c:136: SELECT query failed failed. Status = 46
+wlib-mbe-sql[7]-ERROR: Wed Nov 18 12:06:00 2026: mbe.c:450: MBE_READX: failed to open cursor. Error code: 46
+wlib-mbe-sql[7]-ERROR: Wed Nov 18 12:06:00 2026: my.c:453: mysql_stmt_execute failed (errno 2014): Commands out of sync; you can't run this command now
+wlib-mbe-sql[7]-ERROR: Wed Nov 18 12:06:00 2026: cursor.c:136: SELECT query failed failed. Status = 46
+wlib-mbe-sql[7]-ERROR: Wed Nov 18 12:06:00 2026: mbe.c:450: MBE_READX: failed to open cursor. Error code: 46
+wlib-mbe-sql[7]-ERROR: Wed Nov 18 12:06:00 2026: my.c:453: mysql_stmt_execute failed (errno 2014): Commands out of sync; you can't run this command now
+wlib-mbe-sql[7]-ERROR: Wed Nov 18 12:06:00 2026: cursor.c:136: SELECT query failed failed. Status = 46
+wlib-mbe-sql[7]-ERROR: Wed Nov 18 12:06:00 2026: mbe.c:450: MBE_READX: failed to open cursor. Error code: 46
+wlib-mbe-sql[7]-ERROR: Wed Nov 18 12:06:00 2026: my.c:453: mysql_stmt_execute failed (errno 2014): Commands out of sync; you can't run this command now
+wlib-mbe-sql[7]-ERROR: Wed Nov 18 12:06:00 2026: cursor.c:136: SELECT query failed failed. Status = 46
+wlib-mbe-sql[7]-ERROR: Wed Nov 18 12:06:00 2026: mbe.c:450: MBE_READX: failed to open cursor. Error code: 46
+wlib-mbe-sql[7]-ERROR: Wed Nov 18 12:06:00 2026: my.c:453: mysql_stmt_execute failed (errno 2014): Commands out of sync; you can't run this command now
+wlib-mbe-sql[7]-ERROR: Wed Nov 18 12:06:00 2026: cursor.c:136: SELECT query failed failed. Status = 46
+wlib-mbe-sql[7]-ERROR: Wed Nov 18 12:06:00 2026: mbe.c:450: MBE_READX: failed to open cursor. Error code: 46
+wlib-mbe-sql[7]-ERROR: Wed Nov 18 12:06:00 2026: my.c:453: mysql_stmt_execute failed (errno 2014): Commands out of sync; you can't run this command now
+wlib-mbe-sql[7]-ERROR: Wed Nov 18 12:06:00 2026: cursor.c:136: SELECT query failed failed. Status = 46
+wlib-mbe-sql[7]-ERROR: Wed Nov 18 12:06:00 2026: mbe.c:450: MBE_READX: failed to open cursor. Error code: 46
+wlib-mbe-sql[7]-ERROR: Wed Nov 18 12:06:00 2026: my.c:453: mysql_stmt_execute failed (errno 2014): Commands out of sync; you can't run this command now
+wlib-mbe-sql[7]-ERROR: Wed Nov 18 12:06:00 2026: cursor.c:136: SELECT query failed failed. Status = 46
+wlib-mbe-sql[7]-ERROR: Wed Nov 18 12:06:00 2026: mbe.c:450: MBE_READX: failed to open cursor. Error code: 46
+wlib-mbe-sql[7]-ERROR: Wed Nov 18 12:06:00 2026: my.c:453: mysql_stmt_execute failed (errno 2014): Commands out of sync; you can't run this command now
+wlib-mbe-sql[7]-ERROR: Wed Nov 18 12:06:00 2026: cursor.c:136: SELECT query failed failed. Status = 46
+wlib-mbe-sql[7]-ERROR: Wed Nov 18 12:06:00 2026: mbe.c:450: MBE_READX: failed to open cursor. Error code: 46
+wlib-mbe-sql[7]-ERROR: Wed Nov 18 12:06:00 2026: my.c:453: mysql_stmt_execute failed (errno 2014): Commands out of sync; you can't run this command now
+wlib-mbe-sql[7]-ERROR: Wed Nov 18 12:06:00 2026: cursor.c:136: SELECT query failed failed. Status = 46
+wlib-mbe-sql[7]-ERROR: Wed Nov 18 12:06:00 2026: mbe.c:450: MBE_READX: failed to open cursor. Error code: 46
+wlib-mbe-sql[7]-ERROR: Wed Nov 18 12:06:00 2026: my.c:453: mysql_stmt_execute failed (errno 2014): Commands out of sync; you can't run this command now
+wlib-mbe-sql[7]-ERROR: Wed Nov 18 12:06:00 2026: cursor.c:136: SELECT query failed failed. Status = 46
+wlib-mbe-sql[7]-ERROR: Wed Nov 18 12:06:00 2026: mbe.c:450: MBE_READX: failed to open cursor. Error code: 46
+wlib-mbe-sql[7]-ERROR: Wed Nov 18 12:06:00 2026: my.c:453: mysql_stmt_execute failed (errno 2014): Commands out of sync; you can't run this command now
+wlib-mbe-sql[7]-ERROR: Wed Nov 18 12:06:00 2026: cursor.c:136: SELECT query failed failed. Status = 46
+wlib-mbe-sql[7]-ERROR: Wed Nov 18 12:06:00 2026: mbe.c:450: MBE_READX: failed to open cursor. Error code: 46
+wlib-mbe-sql[7]-ERROR: Wed Nov 18 12:06:00 2026: my.c:453: mysql_stmt_execute failed (errno 2014): Commands out of sync; you can't run this command now
+wlib-mbe-sql[7]-ERROR: Wed Nov 18 12:06:00 2026: cursor.c:136: SELECT query failed failed. Status = 46
+wlib-mbe-sql[7]-ERROR: Wed Nov 18 12:06:00 2026: mbe.c:450: MBE_READX: failed to open cursor. Error code: 46
+wlib-mbe-sql[7]-ERROR: Wed Nov 18 12:06:00 2026: my.c:453: mysql_stmt_execute failed (errno 2014): Commands out of sync; you can't run this command now
+wlib-mbe-sql[7]-ERROR: Wed Nov 18 12:06:00 2026: cursor.c:136: SELECT query failed failed. Status = 46
+wlib-mbe-sql[7]-ERROR: Wed Nov 18 12:06:00 2026: mbe.c:450: MBE_READX: failed to open cursor. Error code: 46
+wlib-mbe-sql[7]-ERROR: Wed Nov 18 12:06:00 2026: my.c:453: mysql_stmt_execute failed (errno 2014): Commands out of sync; you can't run this command now

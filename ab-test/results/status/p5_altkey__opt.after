@@ -1,0 +1,15 @@
+Bytes_received	33745506766
+Bytes_sent	87058677857
+Com_begin	4571265
+Com_commit	9177984
+Com_insert	1170834
+Com_rollback	0
+Com_select	377894327
+Com_set_option	9214055
+Com_stmt_close	104
+Com_stmt_execute	387332409
+Com_stmt_prepare	962
+Com_update	8267150
+Connections	352
+Innodb_data_fsyncs	2275550
+Questions	410295848
