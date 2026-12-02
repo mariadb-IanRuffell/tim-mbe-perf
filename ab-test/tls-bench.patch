@@ -1,0 +1,18 @@
+--- a/src/my.c
++++ b/src/my.c
+@@ -218,6 +218,15 @@
+         return MBE_S_IO_ERROR;
+     }
+ 
++    {   /* benchmark-only: TLS for servers that REQUIRE SSL (set WMBE_MYSQL_SSL=1) */
++        const char *tls_env = getenv("WMBE_MYSQL_SSL");
++        if (tls_env != NULL && *tls_env == '1') {
++            char tls_on = 1, tls_verify = 0;
++            mysql_options(conn->mysql, MYSQL_OPT_SSL_ENFORCE, &tls_on);
++            mysql_options(conn->mysql, MYSQL_OPT_SSL_VERIFY_SERVER_CERT, &tls_verify);
++        }
++    }
++
+     if (!mysql_real_connect(conn->mysql,
+                             host[0] ? host : NULL,
+                             user[0] ? user : NULL,

@@ -1,0 +1,12 @@
+Bytes_received	2594217
+Bytes_sent	13225945
+Com_begin	875
+Com_commit	1624
+Com_insert	6144
+Com_rollback	0
+Com_select	7059
+Com_set_option	1765
+Com_stmt_execute	10987
+Com_update	1480
+Connections	2391
+Questions	22647

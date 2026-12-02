@@ -1,0 +1,23 @@
+2026-12-02 14:26:12 == cloud A/B start: host=<cloud-host> clients=10 duration=180s rows=2000 server=12.3.3-6380-MariaDB-enterprise-log
+2026-12-02 14:26:12 start p1_peek__orig: clients=10 rows=2000 mix=p1=1 duration=180s
+2026-12-02 14:29:47 done  p1_peek__orig: 1075.3 ops/s, 0 errors
+2026-12-02 14:29:52 start p1_peek__opt: clients=10 rows=2000 mix=p1=1 duration=180s
+2026-12-02 14:33:27 done  p1_peek__opt: 1094.5 ops/s, 0 errors
+2026-12-02 14:33:32 start p2_upsert__opt: clients=10 rows=2000 mix=p2=1 duration=180s
+2026-12-02 14:37:06 done  p2_upsert__opt: 255.5 ops/s, 0 errors
+2026-12-02 14:37:11 start p2_upsert__orig: clients=10 rows=2000 mix=p2=1 duration=180s
+2026-12-02 14:40:45 done  p2_upsert__orig: 210.4 ops/s, 0 errors
+2026-12-02 14:40:50 start p5_altkey__orig: clients=10 rows=2000 mix=p5=1 duration=180s
+2026-12-02 14:44:22 done  p5_altkey__orig: 178.4 ops/s, 0 errors
+2026-12-02 14:44:27 start p5_altkey__opt: clients=10 rows=2000 mix=p5=1 duration=180s
+2026-12-02 14:48:01 done  p5_altkey__opt: 206.0 ops/s, 0 errors
+2026-12-02 14:48:06 start p4_scan__opt: clients=10 rows=2000 mix=p4=1 duration=180s
+2026-12-02 14:51:40 done  p4_scan__opt: 404.6 ops/s, 0 errors
+2026-12-02 14:51:45 start p4_scan__orig: clients=10 rows=2000 mix=p4=1 duration=180s
+2026-12-02 14:55:18 done  p4_scan__orig: 410.0 ops/s, 0 errors
+2026-12-02 14:55:23 start mix12__orig: clients=10 rows=2000 mix=p1=7,p2=45,p5=45,p4=3 duration=180s
+2026-12-02 14:58:56 done  mix12__orig: 207.8 ops/s, 0 errors
+2026-12-02 14:59:01 start mix12__opt: clients=10 rows=2000 mix=p1=7,p2=45,p5=45,p4=3 duration=180s
+2026-12-02 15:02:35 done  mix12__opt: 251.0 ops/s, 0 errors
+2026-12-02 15:02:40 == cloud A/B end (failed: )
+ALL_DONE
