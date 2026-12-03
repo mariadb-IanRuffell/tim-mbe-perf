@@ -1,0 +1,1 @@
+c1000_mix04: both attempts were marked failed by the runner because 2-4 of the 10 pods exited 1 (10 operations in 1.2M ended in a lost connection). All 10 pods completed and wrote results; this file combines the second attempt. Treat as: completed with 10 errors.

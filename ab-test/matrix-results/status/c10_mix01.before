@@ -1,0 +1,14 @@
+Aborted_connects	298
+Bytes_received	534223820
+Bytes_sent	2670076071
+Com_begin	405892
+Com_commit	405892
+Com_insert	999255
+Com_rollback	0
+Com_select	3196107
+Com_set_option	9803
+Com_stmt_execute	4549345
+Com_update	362451
+Connections	8531
+Max_used_connections	1003
+Questions	5388132

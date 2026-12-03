@@ -1,0 +1,162 @@
+2026-12-02 16:21:27 == matrix start: build=opt clients=[1 10 100 1000] mixes=[01 02 03 04 05 07 08 09 10 11 12] duration=600s rows=10000 server=12.3.3-6380-MariaDB-enterprise-log max_connections=2000
+2026-12-02 16:21:27 start c1_mix01: clients=1 (1 x 1) mix=p1=1 duration=600s rows=10000 load=2.03 1.36 0.67
+2026-12-02 16:32:51 table after c1_mix01: 10005 3 2 (rows, data MB, index MB)
+2026-12-02 16:32:51 done  c1_mix01: 405.9 ops/s, 0 errors
+2026-12-02 16:33:01 start c1_mix02: clients=1 (1 x 1) mix=p2=1 duration=600s rows=10000 load=5.81 3.66 1.99
+2026-12-02 16:44:40 table after c1_mix02: 17617 4 2 (rows, data MB, index MB)
+2026-12-02 16:44:40 done  c1_mix02: 64.7 ops/s, 0 errors
+2026-12-02 16:44:50 start c1_mix03: clients=1 (1 x 1) mix=p3=1 duration=600s rows=10000 load=0.35 1.36 1.70
+2026-12-02 16:56:29 table after c1_mix03: 9752 3 2 (rows, data MB, index MB)
+2026-12-02 16:56:29 done  c1_mix03: 459.5 ops/s, 0 errors
+2026-12-02 16:56:39 start c1_mix04: clients=1 (1 x 1) mix=p4=1 duration=600s rows=10000 load=0.93 1.65 1.63
+2026-12-02 17:08:09 table after c1_mix04: 10005 3 2 (rows, data MB, index MB)
+2026-12-02 17:08:09 done  c1_mix04: 101.3 ops/s, 0 errors
+2026-12-02 17:08:19 start c1_mix05: clients=1 (1 x 1) mix=p5=1 duration=600s rows=10000 load=2.07 1.99 1.65
+2026-12-02 17:19:53 table after c1_mix05: 10005 3 2 (rows, data MB, index MB)
+2026-12-02 17:19:53 done  c1_mix05: 49.9 ops/s, 0 errors
+2026-12-02 17:20:03 start c1_mix07: clients=1 (1 x 1) mix=p7=1 duration=600s rows=10000 load=0.26 1.02 1.32
+2026-12-02 17:31:43 table after c1_mix07: 90157 17 7 (rows, data MB, index MB)
+2026-12-02 17:31:43 done  c1_mix07: 134.7 ops/s, 0 errors
+2026-12-02 17:31:53 start c1_mix08: clients=1 (1 x 1) mix=p1=49,p2=49,p4=2 duration=600s rows=10000 load=0.20 0.88 1.14
+2026-12-02 17:43:30 table after c1_mix08: 16444 4 2 (rows, data MB, index MB)
+2026-12-02 17:43:30 done  c1_mix08: 111.6 ops/s, 0 errors
+2026-12-02 17:43:40 start c1_mix09: clients=1 (1 x 1) mix=p1=33,p2=33,p3=33 duration=600s rows=10000 load=1.30 0.61 0.77
+2026-12-02 17:55:18 table after c1_mix09: 16624 4 2 (rows, data MB, index MB)
+2026-12-02 17:55:18 done  c1_mix09: 166.4 ops/s, 0 errors
+2026-12-02 17:55:28 start c1_mix10: clients=1 (1 x 1) mix=p1=49,p5=49,p4=2 duration=600s rows=10000 load=2.89 1.80 1.23
+2026-12-02 18:07:01 table after c1_mix10: 9752 3 2 (rows, data MB, index MB)
+2026-12-02 18:07:01 done  c1_mix10: 80.0 ops/s, 0 errors
+2026-12-02 18:07:11 start c1_mix11: clients=1 (1 x 1) mix=p1=33,p5=33,p3=33 duration=600s rows=10000 load=2.06 1.08 1.18
+2026-12-02 18:18:35 table after c1_mix11: 10005 3 2 (rows, data MB, index MB)
+2026-12-02 18:18:35 done  c1_mix11: 110.9 ops/s, 0 errors
+2026-12-02 18:18:45 start c1_mix12: clients=1 (1 x 1) mix=p1=7,p2=45,p5=45,p4=3 duration=600s rows=10000 load=0.11 0.61 1.04
+2026-12-02 18:30:08 table after c1_mix12: 12517 3 2 (rows, data MB, index MB)
+2026-12-02 18:30:08 done  c1_mix12: 47.4 ops/s, 0 errors
+2026-12-02 18:30:18 start c10_mix01: clients=10 (1 x 10) mix=p1=1 duration=600s rows=10000 load=0.46 1.57 1.34
+2026-12-02 18:42:00 table after c10_mix01: 10005 3 2 (rows, data MB, index MB)
+2026-12-02 18:42:00 done  c10_mix01: 3999.0 ops/s, 0 errors
+2026-12-02 18:42:10 start c10_mix02: clients=10 (1 x 10) mix=p2=1 duration=600s rows=10000 load=0.37 1.61 1.54
+2026-12-02 18:53:46 table after c10_mix02: 73193 16 6 (rows, data MB, index MB)
+2026-12-02 18:53:46 done  c10_mix02: 525.1 ops/s, 0 errors
+2026-12-02 18:53:56 start c10_mix03: clients=10 (1 x 10) mix=p3=1 duration=600s rows=10000 load=0.29 0.36 0.81
+2026-12-02 19:05:33 table after c10_mix03: 10005 3 2 (rows, data MB, index MB)
+2026-12-02 19:05:33 done  c10_mix03: 3737.1 ops/s, 0 errors
+2026-12-02 19:05:43 start c10_mix04: clients=10 (1 x 10) mix=p4=1 duration=600s rows=10000 load=5.86 4.81 2.77
+2026-12-02 19:17:10 table after c10_mix04: 10005 3 2 (rows, data MB, index MB)
+2026-12-02 19:17:10 done  c10_mix04: 1105.1 ops/s, 0 errors
+2026-12-02 19:17:20 start c10_mix05: clients=10 (1 x 10) mix=p5=1 duration=600s rows=10000 load=0.24 0.86 1.63
+2026-12-02 19:28:58 table after c10_mix05: 10005 3 2 (rows, data MB, index MB)
+2026-12-02 19:28:58 done  c10_mix05: 426.6 ops/s, 0 errors
+2026-12-02 19:29:08 start c10_mix07: clients=10 (1 x 10) mix=p7=1 duration=600s rows=10000 load=0.24 1.12 1.58
+2026-12-02 19:40:37 table after c10_mix07: 462319 87 38 (rows, data MB, index MB)
+2026-12-02 19:40:37 done  c10_mix07: 777.4 ops/s, 0 errors
+2026-12-02 19:40:47 start c10_mix08: clients=10 (1 x 10) mix=p1=49,p2=49,p4=2 duration=600s rows=10000 load=3.27 2.83 1.94
+2026-12-02 19:52:22 table after c10_mix08: 63815 14 6 (rows, data MB, index MB)
+2026-12-02 19:52:22 done  c10_mix08: 948.4 ops/s, 0 errors
+2026-12-02 19:52:32 start c10_mix09: clients=10 (1 x 10) mix=p1=33,p2=33,p3=33 duration=600s rows=10000 load=2.67 1.64 1.52
+2026-12-02 20:04:09 table after c10_mix09: 56145 12 5 (rows, data MB, index MB)
+2026-12-02 20:04:09 done  c10_mix09: 1132.7 ops/s, 0 errors
+2026-12-02 20:04:19 start c10_mix10: clients=10 (1 x 10) mix=p1=49,p5=49,p4=2 duration=600s rows=10000 load=0.55 0.87 1.23
+2026-12-02 20:15:51 table after c10_mix10: 10005 3 2 (rows, data MB, index MB)
+2026-12-02 20:15:51 done  c10_mix10: 795.1 ops/s, 0 errors
+2026-12-02 20:16:01 start c10_mix11: clients=10 (1 x 10) mix=p1=33,p5=33,p3=33 duration=600s rows=10000 load=3.43 1.84 1.42
+2026-12-02 20:27:32 table after c10_mix11: 10005 3 2 (rows, data MB, index MB)
+2026-12-02 20:27:32 done  c10_mix11: 1172.9 ops/s, 0 errors
+2026-12-02 20:27:42 start c10_mix12: clients=10 (1 x 10) mix=p1=7,p2=45,p5=45,p4=3 duration=600s rows=10000 load=2.76 3.35 2.67
+2026-12-02 20:39:18 table after c10_mix12: 37897 9 4 (rows, data MB, index MB)
+2026-12-02 20:39:18 done  c10_mix12: 510.6 ops/s, 0 errors
+2026-12-02 20:39:28 start c100_mix01: clients=100 (1 x 100) mix=p1=1 duration=600s rows=10000 load=0.46 2.77 3.11
+2026-12-02 20:50:57 table after c100_mix01: 9752 3 2 (rows, data MB, index MB)
+2026-12-02 20:50:57 done  c100_mix01: 39261.3 ops/s, 0 errors
+2026-12-02 20:51:07 start c100_mix02: clients=100 (1 x 100) mix=p2=1 duration=600s rows=10000 load=1.55 1.81 2.31
+2026-12-02 21:02:37 table after c100_mix02: 479263 94 42 (rows, data MB, index MB)
+2026-12-02 21:02:37 done  c100_mix02: 3984.5 ops/s, 0 errors
+2026-12-02 21:02:47 start c100_mix03: clients=100 (1 x 100) mix=p3=1 duration=600s rows=10000 load=1.04 1.85 2.08
+2026-12-02 21:14:24 table after c100_mix03: 10005 3 2 (rows, data MB, index MB)
+2026-12-02 21:14:24 done  c100_mix03: 38918.7 ops/s, 0 errors
+2026-12-02 21:14:34 start c100_mix04: clients=100 (1 x 100) mix=p4=1 duration=600s rows=10000 load=2.19 1.70 1.74
+2026-12-02 21:26:05 table after c100_mix04: 9752 3 2 (rows, data MB, index MB)
+2026-12-02 21:26:05 done  c100_mix04: 1930.8 ops/s, 0 errors
+2026-12-02 21:26:15 start c100_mix05: clients=100 (1 x 100) mix=p5=1 duration=600s rows=10000 load=1.65 2.65 2.53
+2026-12-02 21:37:55 table after c100_mix05: 9752 3 2 (rows, data MB, index MB)
+2026-12-02 21:37:55 done  c100_mix05: 3618.6 ops/s, 0 errors
+2026-12-02 21:38:05 start c100_mix07: clients=100 (1 x 100) mix=p7=1 duration=600s rows=10000 load=3.35 3.18 2.71
+2026-12-02 21:49:35 table after c100_mix07: 3238277 576 235 (rows, data MB, index MB)
+2026-12-02 21:49:35 done  c100_mix07: 5407.2 ops/s, 0 errors
+2026-12-02 21:49:45 start c100_mix08: clients=100 (1 x 100) mix=p1=49,p2=49,p4=2 duration=600s rows=10000 load=0.07 0.41 1.33
+2026-12-02 22:01:19 table after c100_mix08: 418100 86 39 (rows, data MB, index MB)
+2026-12-02 22:01:19 done  c100_mix08: 7328.7 ops/s, 0 errors
+2026-12-02 22:01:29 start c100_mix09: clients=100 (1 x 100) mix=p1=33,p2=33,p3=33 duration=600s rows=10000 load=2.36 1.10 1.08
+2026-12-02 22:13:04 table after c100_mix09: 398944 80 36 (rows, data MB, index MB)
+2026-12-02 22:13:04 done  c100_mix09: 9881.5 ops/s, 0 errors
+2026-12-02 22:13:14 start c100_mix10: clients=100 (1 x 100) mix=p1=49,p5=49,p4=2 duration=600s rows=10000 load=1.01 3.24 2.75
+2026-12-02 22:24:45 table after c100_mix10: 9752 3 2 (rows, data MB, index MB)
+2026-12-02 22:24:45 done  c100_mix10: 6741.1 ops/s, 0 errors
+2026-12-02 22:24:55 start c100_mix11: clients=100 (1 x 100) mix=p1=33,p5=33,p3=33 duration=600s rows=10000 load=3.02 1.68 1.93
+2026-12-02 22:36:32 table after c100_mix11: 10005 3 2 (rows, data MB, index MB)
+2026-12-02 22:36:32 done  c100_mix11: 9072.1 ops/s, 0 errors
+2026-12-02 22:36:42 start c100_mix12: clients=100 (1 x 100) mix=p1=7,p2=45,p5=45,p4=3 duration=600s rows=10000 load=1.92 1.70 1.71
+2026-12-02 22:48:12 table after c100_mix12: 261256 54 25 (rows, data MB, index MB)
+2026-12-02 22:48:12 done  c100_mix12: 4777.7 ops/s, 0 errors
+2026-12-02 22:48:22 start c1000_mix01: clients=1000 (10 x 100) mix=p1=1 duration=600s rows=10000 load=0.75 1.38 1.65
+2026-12-02 22:59:56 pod 8 of c1000_mix01 failed (1)
+2026-12-02 22:59:57 table after c1000_mix01: 10005 3 2 (rows, data MB, index MB)
+2026-12-02 22:59:57 retry c1000/mix01 in 30s
+2026-12-02 23:00:27 start c1000_mix01: clients=1000 (10 x 100) mix=p1=1 duration=600s rows=10000 load=1.98 3.71 3.10
+2026-12-02 23:12:06 table after c1000_mix01: 10005 3 2 (rows, data MB, index MB)
+2026-12-02 23:12:06 done  c1000_mix01: 61360.3 ops/s, 0 errors
+2026-12-02 23:12:16 start c1000_mix02: clients=1000 (10 x 100) mix=p2=1 duration=600s rows=10000 load=2.65 3.13 3.06
+2026-12-02 23:23:48 table after c1000_mix02: 1480330 309 141 (rows, data MB, index MB)
+2026-12-02 23:23:48 done  c1000_mix02: 13400.9 ops/s, 0 errors
+2026-12-02 23:23:58 start c1000_mix03: clients=1000 (10 x 100) mix=p3=1 duration=600s rows=10000 load=6.56 4.61 3.81
+2026-12-02 23:35:42 table after c1000_mix03:  (rows, data MB, index MB)
+2026-12-02 23:35:42 done  c1000_mix03: 52056.8 ops/s, 0 errors
+2026-12-02 23:35:52 start c1000_mix04: clients=1000 (10 x 100) mix=p4=1 duration=600s rows=10000 load=5.81 4.03 3.58
+2026-12-02 23:47:54 pod 1 of c1000_mix04 failed (1)
+2026-12-02 23:47:54 pod 2 of c1000_mix04 failed (1)
+2026-12-02 23:47:55 pod 6 of c1000_mix04 failed (1)
+2026-12-02 23:47:55 pod 8 of c1000_mix04 failed (1)
+2026-12-02 23:47:56 table after c1000_mix04: 10005 3 2 (rows, data MB, index MB)
+2026-12-02 23:47:56 retry c1000/mix04 in 30s
+2026-12-02 23:48:26 start c1000_mix04: clients=1000 (10 x 100) mix=p4=1 duration=600s rows=10000 load=1.24 2.59 2.94
+2026-12-03 00:00:14 pod 4 of c1000_mix04 failed (1)
+2026-12-03 00:00:14 pod 5 of c1000_mix04 failed (1)
+2026-12-03 00:00:14 pod 6 of c1000_mix04 failed (1)
+2026-12-03 00:00:14 pod 8 of c1000_mix04 failed (1)
+2026-12-03 00:00:15 table after c1000_mix04: 10005 3 2 (rows, data MB, index MB)
+2026-12-03 00:00:25 start c1000_mix05: clients=1000 (10 x 100) mix=p5=1 duration=600s rows=10000 load=1.07 1.43 2.01
+2026-12-03 00:11:57 pod 8 of c1000_mix05 failed (1)
+2026-12-03 00:11:58 table after c1000_mix05: 10005 3 2 (rows, data MB, index MB)
+2026-12-03 00:11:58 retry c1000/mix05 in 30s
+2026-12-03 00:12:28 start c1000_mix05: clients=1000 (10 x 100) mix=p5=1 duration=600s rows=10000 load=3.09 3.89 2.99
+2026-12-03 00:23:57 table after c1000_mix05: 10005 3 2 (rows, data MB, index MB)
+2026-12-03 00:23:57 done  c1000_mix05: 10339.1 ops/s, 0 errors
+2026-12-03 00:24:07 start c1000_mix07: clients=1000 (10 x 100) mix=p7=1 duration=600s rows=10000 load=1.73 2.46 2.74
+2026-12-03 00:35:33 table after c1000_mix07: 18199125 3331 1349 (rows, data MB, index MB)
+2026-12-03 00:35:33 done  c1000_mix07: 30357.5 ops/s, 0 errors
+2026-12-03 00:35:43 start c1000_mix08: clients=1000 (10 x 100) mix=p1=49,p2=49,p4=2 duration=600s rows=10000 load=1.50 1.58 2.02
+2026-12-03 00:47:10 table after c1000_mix08: 1215585 232 106 (rows, data MB, index MB)
+2026-12-03 00:47:10 done  c1000_mix08: 19983.5 ops/s, 0 errors
+2026-12-03 00:47:20 start c1000_mix09: clients=1000 (10 x 100) mix=p1=33,p2=33,p3=33 duration=600s rows=10000 load=5.74 3.13 2.45
+2026-12-03 00:59:01 table after c1000_mix09: 967465 197 94 (rows, data MB, index MB)
+2026-12-03 00:59:01 done  c1000_mix09: 24668.8 ops/s, 0 errors
+2026-12-03 00:59:11 start c1000_mix10: clients=1000 (10 x 100) mix=p1=49,p5=49,p4=2 duration=600s rows=10000 load=1.73 2.13 2.23
+2026-12-03 01:10:44 table after c1000_mix10: 10005 3 2 (rows, data MB, index MB)
+2026-12-03 01:10:44 done  c1000_mix10: 16610.3 ops/s, 0 errors
+2026-12-03 01:10:54 start c1000_mix11: clients=1000 (10 x 100) mix=p1=33,p5=33,p3=33 duration=600s rows=10000 load=4.12 2.56 2.20
+2026-12-03 01:22:30 pod 8 of c1000_mix11 failed (1)
+2026-12-03 01:22:31 table after c1000_mix11: 10005 3 2 (rows, data MB, index MB)
+2026-12-03 01:22:31 retry c1000/mix11 in 30s
+2026-12-03 01:23:01 start c1000_mix11: clients=1000 (10 x 100) mix=p1=33,p5=33,p3=33 duration=600s rows=10000 load=3.32 3.17 2.71
+2026-12-03 01:34:39 table after c1000_mix11: 10005 3 2 (rows, data MB, index MB)
+2026-12-03 01:34:39 done  c1000_mix11: 21252.9 ops/s, 0 errors
+2026-12-03 01:34:49 start c1000_mix12: clients=1000 (10 x 100) mix=p1=7,p2=45,p5=45,p4=3 duration=600s rows=10000 load=8.26 5.61 4.03
+2026-12-03 01:46:29 pod 7 of c1000_mix12 failed (1)
+2026-12-03 01:46:30 table after c1000_mix12: 666029 137 67 (rows, data MB, index MB)
+2026-12-03 01:46:30 retry c1000/mix12 in 30s
+2026-12-03 01:47:00 start c1000_mix12: clients=1000 (10 x 100) mix=p1=7,p2=45,p5=45,p4=3 duration=600s rows=10000 load=1.75 4.18 4.45
+2026-12-03 01:58:33 table after c1000_mix12: 658833 135 71 (rows, data MB, index MB)
+2026-12-03 01:58:33 done  c1000_mix12: 11903.8 ops/s, 0 errors
+2026-12-03 01:58:43 dropped scratch database wlib_test
+2026-12-03 01:58:43 == matrix end (failed: c1000_mix04 )
+ALL_DONE
