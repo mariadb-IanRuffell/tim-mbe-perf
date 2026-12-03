@@ -14,12 +14,14 @@ The test matrix from `Enscribe Performance Test.md`, run against the MariaDB clo
 
 p6 does not exist in the EIR analysis, so the matrix has 11 mixes. That gives 44 runs, not 48.
 
+**Update, 3 December:** the 1,000-client runs were repeated with the load generated from five GCP VMs in europe-west2 (see "Re-run of the 1,000-client runs from GCP"). That removed the client-side errors and retries, raised throughput by about 45% on every mix and, most importantly, **showed that the p4 ceiling described in the first version of this report was the link from `llama.local`, not the database.** The sections below that compare scales still describe the `llama.local` runs, and are corrected where the GCP runs disagree.
+
 ## Result in short
 
 - **Scaling is close to linear up to 100 clients, and weaker at 1,000.** Up to 100 clients, 10 times the clients gives 7.6 to 10.4 times the throughput on every mix except p4, and mean latency barely moves. At 1,000 clients the same step gives only 1.3 to 5.6 times the throughput and latency rises.
 - **p1 and p3 (reads) are fast.** About 2.3 ms mean, which is the network round trip, so the database adds almost nothing. They reach 39,000 ops/s at 100 clients and 52,000 to 61,000 ops/s at 1,000.
 - **p2 and p5 (the locked cycles) dominate the realistic mix.** They cost 15 to 26 ms each at low load because every operation is several statements and a commit that waits on a log flush. Mix 12 (the realistic one) reaches 4,778 ops/s at 100 clients and 11,904 ops/s at 1,000, with 76 ms mean latency at 1,000.
-- **p4 (scan) is limited by network egress, not the database.** Each scan returns about 27 KB, so throughput stops at about 1,930 ops/s, which is about 52 MB/s (about 420 Mbit/s) leaving the server. 10 clients reach 1,105 ops/s; 100 clients reach 1,931; 1,000 clients also reach 1,925, with latency rising instead (mean 506 ms, p99 3.8 s, max 83 s).
+- **p4 (scan) was limited by the link from the load generator, not by the database.** Each scan returns about 27 KB. From `llama.local`, throughput stopped at about 1,930 ops/s, about 52 MB/s (about 420 Mbit/s), at both 100 and 1,000 clients. The first version of this report called that the server's egress limit. It wasn't: from GCP the same instance delivers 14,843 ops/s at 1,000 clients, about 402 MB/s. 10 clients reach 1,105 ops/s from `llama.local`.
 - **p7 (insert) scales best**, 135 to 30,357 ops/s, because there is no read-before-write and no lock cycle. At 1,000 clients the table grew to 18.2 million rows (3.3 GB data, 1.3 GB index) in 10 minutes.
 - **Errors: 10 in about 247 million operations.** All 10 are in the p4 run at 1,000 clients (lost connections). Everything else is error-free.
 
@@ -47,9 +49,9 @@ Throughput in ops/s, then mean service time in ms.
 
 **The mixes are ordered by their slowest pattern.** In a mix, throughput is set by the average cost of an operation. Mix 12 is 90% locked cycles and mix 9 has one locked pattern in three, so mix 12 is about twice as slow as mix 9 at every scale. The per-pattern latencies inside the mixes match the single-pattern runs (p1 about 2.4 ms, p2 15 to 23 ms, p5 21 to 26 ms, p4 8 ms at up to 100 clients), so a mix behaves like the weighted sum of its parts.
 
-**The step from 100 to 1,000 clients is where things change.** Mean latency of a plain p1 read goes from 2.3 ms to 14.4 ms, and the lock patterns from about 25 ms to 70 to 120 ms. Something is saturated. This test cannot say which of the three it is: the managed instance, the 10 load-generator pods on one host, or the link between them. The p4 result shows the link or server egress is a hard limit for scans. For the other patterns the data does not separate the instance from the load generator.
+**The step from 100 to 1,000 clients is where things change.** Mean latency of a plain p1 read goes from 2.3 ms to 14.4 ms, and the lock patterns from about 25 ms to 70 to 120 ms. Something is saturated. The GCP re-run shows part of it was the load generator: with the same 1,000 clients spread over five VMs, every mix is about 45% faster and p1 latency falls from 14.4 to 10.6 ms. It did not go back to the 2.3 ms of the 100-client run, so the instance (or the shared network path to it) is also close to its limit at 1,000 clients. This test cannot separate those two.
 
-**p4 saturates earlier than anything else.** The server sent 31.3 GB during the 100-client run and 32.1 GB during the 1,000-client run (from the server's `Bytes_sent` before and after), which is about 52 MB/s in both. 1,000 clients on a link that already carries 100 clients' worth of traffic just queue.
+**p4 saturated earlier than anything else, because of the link.** The server sent 31.3 GB during the 100-client run and 32.1 GB during the 1,000-client run from `llama.local` (from the server's `Bytes_sent` before and after), about 52 MB/s in both, so 1,000 clients on a link that already carried 100 clients' worth of traffic just queued. The GCP re-run shows this was a limit of that link: the server sent 241 GB in 10 minutes there, about 402 MB/s.
 
 **Tail latency at 1,000 clients is long.** The maxima of 7 to 29 seconds in several runs (p3, p5, p7, mix10) are single operations stalled behind connection or TLS work at startup. They show in `max` but not in p99.9, which stays under 340 ms for everything except p4.
 
@@ -183,7 +185,43 @@ Latency is the service time of the whole mix in milliseconds. "vs previous" is t
 | mix12 | 100 | 2.4 | 20.3 |  | 7.9 | 22.8 |
 | mix12 | 1,000 | 3.8 | 81.2 |  | 14.8 | 86.4 |
 
-## Run quality
+## Re-run of the 1,000-client runs from GCP
+
+The 1,000-client runs had needed retries and had one run with errors, caused by the load generator and the timeouts, so they were repeated with the load generated from GCP.
+
+| | |
+|---|---|
+| Load generators | 5 Compute Engine VMs (n2-standard-4), europe-west2-a, each running 2 pods of 100 clients, Debian 12 with Docker, the same `wlib-mbe-sql:cloud-opt` image |
+| Network | About 0.6 to 1.2 ms TCP connect time to the instance (2.4 ms from `llama.local`). The instance's IP allowlist needed the five VM addresses. |
+| Pod start | Staggered: 2 s between VMs, 8 s between a VM's first and second pod, so the TLS handshakes do not all arrive at once. For mix04 all ten pods were started in one burst (see below). |
+| Everything else | Identical to the `llama.local` runs: 10,000-row table recreated before each run, 600 s, `--p5-lock direct`, same server and settings |
+| Run | 3 December 2026, 10:58 to 13:50, then the VMs and their IPs and firewall rule were deleted |
+
+**All 11 mixes ran at 1,000 clients with 0 errors.** Ten ran clean on the first attempt with no retries. The comparison with the `llama.local` runs:
+
+| Mix | llama.local ops/s | GCP ops/s | change | llama mean ms | GCP mean ms | GCP p99 ms | GCP p99.9 ms | GCP max ms | GCP errors |
+|---|---:|---:|---:|---:|---:|---:|---:|---:|---:|
+| mix01 p1 peek | 61,360 | 94,148 | 1.53x | 14.4 | 10.6 | 75.5 | 151 | 349 | 0 |
+| mix02 p2 upsert | 13,401 | 19,662 | 1.47x | 67.4 | 50.8 | 109 | 151 | 470 | 0 |
+| mix03 p3 generic | 52,057 | 76,324 | 1.47x | 17.0 | 13.1 | 92.3 | 185 | 410 | 0 |
+| mix04 p4 scan | 1,925 | 14,843 | 7.71x | 506 | 67.3 | 403 | 537 | 1,199 | 0 |
+| mix05 p5 alt-key, locked | 10,339 | 15,073 | 1.46x | 88.0 | 66.3 | 151 | 201 | 373 | 0 |
+| mix07 p7 insert | 30,357 | 42,484 | 1.40x | 29.3 | 23.5 | 50.3 | 83.9 | 279 | 0 |
+| mix08 p1 49 / p2 49 / p4 2 | 19,983 | 29,139 | 1.46x | 44.9 | 34.3 | 126 | 168 | 388 | 0 |
+| mix09 p1 33 / p2 33 / p3 33 | 24,669 | 35,624 | 1.44x | 36.2 | 28.1 | 134 | 185 | 535 | 0 |
+| mix10 p1 49 / p5 49 / p4 2 | 16,610 | 24,359 | 1.47x | 54.2 | 41.0 | 151 | 201 | 469 | 0 |
+| mix11 p1 33 / p5 33 / p3 33 | 21,253 | 30,471 | 1.43x | 42.2 | 32.8 | 168 | 218 | 542 | 0 |
+| mix12 p1 7 / p2 45 / p5 45 / p4 3 (realistic) | 11,904 | 17,448 | 1.47x | 76.1 | 57.3 | 126 | 185 | 387 | 0 |
+
+**Throughput is 40 to 53% higher on every mix except p4**, and mean latency is 20 to 30% lower. p99 and p99.9 are lower too. The ranking of the mixes did not change.
+
+**p4 is 7.7 times faster (14,843 against 1,925 ops/s)** and the mean latency falls from 506 ms to 67 ms. The server's `Bytes_sent` rose by 241 GB over the run, about 402 MB/s, so the scan result volume that capped the `llama.local` run was not a limit of the database. Whether the instance has a limit nearby was not tested.
+
+**mix04 needed a different start.** With the staggered start it failed twice on GCP as well, with pods 9 and 10 (the last to start) logging `Can't connect to server (115)`, the 5 s connect timeout. The earlier pods were already scanning and using the network when those pods tried to connect. Starting all ten pods in one burst fixed it: the handshakes finish before the scan traffic builds up, and the run was clean first time. This is a workaround for the connect timeout I added to `my.c`, not a fix. See the suggestion to make the timeouts configurable below.
+
+**What this does not show.** It is a single run per mix (the `llama.local` caveats about repeats still apply). The VMs are in the same area as the instance, so these numbers include almost no network distance, and are the better estimate of what the database and the build can do. The `llama.local` runs are the better estimate of a client further away.
+
+## Run quality (`llama.local` runs)
 
 43 of the 44 runs completed cleanly on the first or second attempt with every pod exiting 0 and zero errors. The exceptions are all at 1,000 clients and are marked in the tables.
 
@@ -199,14 +237,15 @@ I missed the `c1000_mix04` double failure when giving live status updates after 
 - **5 s connect timeout.** 1,000 clients start at once, so there are about 1,000 TLS handshakes at the same moment, and a few take longer than 5 s. The pod exits 1 with no CSV. The original `my.c` has no connect timeout and would have waited.
 - **60 s read timeout.** In the p4 run at 1,000 clients the link is saturated (see above), and a few reads wait longer than 60 s, giving the 10 lost connections.
 
-A retry is not a fix, and both timeouts should be configurable (or the connect should retry once) before this build is used with a large number of clients starting together. This is a suggestion, not something I have changed in `my.c`.
+The GCP re-run confirms this. Moving the load closer removed the read timeouts (the p4 run no longer saturates anything), but a connect timeout still hit mix04 when the pods were staggered. A retry is not a fix, and both timeouts should be configurable (or the connect should retry once) before this build is used with a large number of clients starting together. This is a suggestion, not something I have changed in `my.c`.
 
 ## Caveats
 
 - **One run per cell.** No repeats, so run-to-run noise is unknown. Differences of a few percent should not be read as real.
 - **Optimised build only.** There is no comparison with the original `my.c` in this matrix. The original build cannot complete the p4 run, so a like-for-like matrix is not possible (see `CLOUD-REPORT.md` and `REPORT.md` for the A/B at 10 clients). The cause of the original build's p4 failure (`errno 2008` then `2014` after about 5 min 50 s) is still unidentified.
 - **Small table.** 10,000 rows at the start of every run. A realistic data set would not fit in the buffer pool in the same way. The insert runs grow the table well beyond this (3.2 million rows at 100 clients, 18.2 million at 1,000).
-- **Load from `llama.local`.** About 2.4 ms round trip, so p1 is dominated by the network. A client closer to or farther from the instance would shift every latency by the difference. The 10 pods share one host.
+- **Load from `llama.local`.** About 2.4 ms round trip, so p1 is dominated by the network. A client closer to or farther from the instance would shift every latency by the difference. The 10 pods share one host. The 1,000-client runs were repeated from GCP (about 1 ms away, 5 VMs) and are reported above.
+- **GCP runs.** One run per mix. The VMs' public IPs were allowlisted on the instance for the test and have been deleted. Pod start times differ by up to about 30 s within a run, so the first seconds of a run have fewer clients active.
 - **Shared managed instance.** Other tenants or background work on the instance are not visible to me.
 - **`max_connections` raised to 2000** for this test (it was 58). The server peaked at 1,003 connections.
 - **TLS patch with certificate verification off.** The account is `REQUIRE SSL` and connector 3.2.6 does not use TLS by default, so a benchmark-only patch turns it on when `WMBE_MYSQL_SSL=1`. The repo's `my.c` is unchanged.
@@ -215,5 +254,6 @@ A retry is not a fix, and both timeouts should be configurable (or the connect s
 ## Files
 
 - `matrix-results/` holds one CSV per run (`c<clients>_mix<nn>.csv`), the server counter snapshots taken before and after each run (`status/`), `run.log`, `c1000_mix04.NOTE` and `tables.md`. Pod CSVs are merged by `combine.py` (counters summed, mean and p50 weighted, p99/p99.9/max taken as the worst pod's, so the 1,000-client tail is conservative).
+- `gcp-results/` holds the GCP re-run: one CSV per mix at 1,000 clients, counter snapshots, `run.log` (which includes the mix04 rerun) and `tables.md`. `run_gcp.sh` is the runner that drove the five VMs over ssh. The credentials come from the environment and are not in the files.
 - `run_matrix.sh` is the runner (resumable, fresh table per run, retry once). `matrix_tables.py` generates the tables above.
 - Hostname, user and password are not recorded anywhere in these files.

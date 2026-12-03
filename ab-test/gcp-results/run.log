@@ -1,0 +1,51 @@
+2026-12-03 10:58:31 == gcp matrix start: build=opt VMs=5 pods=10 x 100 mixes=[01 02 03 04 05 07 08 09 10 11 12] duration=600s rows=10000 server=12.3.3-6380-MariaDB-enterprise-log max_connections=2000
+2026-12-03 10:58:31 start c1000_mix01: clients=1000 (10 pods x 100 on 5 VMs) mix=p1=1 duration=600s rows=10000
+2026-12-03 11:10:11 table after c1000_mix01: 9752 3 2 (rows, data MB, index MB)
+2026-12-03 11:10:12 done  c1000_mix01: 94147.9 ops/s, 0 errors
+2026-12-03 11:10:22 start c1000_mix02: clients=1000 (10 pods x 100 on 5 VMs) mix=p2=1 duration=600s rows=10000
+2026-12-03 11:21:58 table after c1000_mix02: 2426646 446 196 (rows, data MB, index MB)
+2026-12-03 11:21:58 done  c1000_mix02: 19661.5 ops/s, 0 errors
+2026-12-03 11:22:08 start c1000_mix03: clients=1000 (10 pods x 100 on 5 VMs) mix=p3=1 duration=600s rows=10000
+2026-12-03 11:33:49 table after c1000_mix03: 10005 3 2 (rows, data MB, index MB)
+2026-12-03 11:33:49 done  c1000_mix03: 76324.0 ops/s, 0 errors
+2026-12-03 11:33:59 start c1000_mix04: clients=1000 (10 pods x 100 on 5 VMs) mix=p4=1 duration=600s rows=10000
+2026-12-03 11:45:28 pod 9 of c1000_mix04 failed (1)
+2026-12-03 11:45:29 pod 10 of c1000_mix04 failed (1)
+2026-12-03 11:45:30 table after c1000_mix04: 10005 3 2 (rows, data MB, index MB)
+2026-12-03 11:45:30 retry mix04 in 30s
+2026-12-03 11:46:00 start c1000_mix04: clients=1000 (10 pods x 100 on 5 VMs) mix=p4=1 duration=600s rows=10000
+2026-12-03 11:57:26 pod 9 of c1000_mix04 failed (1)
+2026-12-03 11:57:27 pod 10 of c1000_mix04 failed (1)
+2026-12-03 11:57:28 table after c1000_mix04: 10005 3 2 (rows, data MB, index MB)
+2026-12-03 11:57:38 start c1000_mix05: clients=1000 (10 pods x 100 on 5 VMs) mix=p5=1 duration=600s rows=10000
+2026-12-03 12:09:14 table after c1000_mix05: 9752 3 2 (rows, data MB, index MB)
+2026-12-03 12:09:14 done  c1000_mix05: 15072.7 ops/s, 0 errors
+2026-12-03 12:09:24 start c1000_mix07: clients=1000 (10 pods x 100 on 5 VMs) mix=p7=1 duration=600s rows=10000
+2026-12-03 12:21:01 table after c1000_mix07: 25369453 4367 1763 (rows, data MB, index MB)
+2026-12-03 12:21:01 done  c1000_mix07: 42483.8 ops/s, 0 errors
+2026-12-03 12:21:11 start c1000_mix08: clients=1000 (10 pods x 100 on 5 VMs) mix=p1=49,p2=49,p4=2 duration=600s rows=10000
+2026-12-03 12:32:50 table after c1000_mix08: 1623776 328 148 (rows, data MB, index MB)
+2026-12-03 12:32:50 done  c1000_mix08: 29139.0 ops/s, 0 errors
+2026-12-03 12:33:00 start c1000_mix09: clients=1000 (10 pods x 100 on 5 VMs) mix=p1=33,p2=33,p3=33 duration=600s rows=10000
+2026-12-03 12:44:36 table after c1000_mix09: 1433471 275 129 (rows, data MB, index MB)
+2026-12-03 12:44:37 done  c1000_mix09: 35623.8 ops/s, 0 errors
+2026-12-03 12:44:47 start c1000_mix10: clients=1000 (10 pods x 100 on 5 VMs) mix=p1=49,p5=49,p4=2 duration=600s rows=10000
+2026-12-03 12:56:24 table after c1000_mix10: 10005 3 2 (rows, data MB, index MB)
+2026-12-03 12:56:24 done  c1000_mix10: 24359.4 ops/s, 0 errors
+2026-12-03 12:56:34 start c1000_mix11: clients=1000 (10 pods x 100 on 5 VMs) mix=p1=33,p5=33,p3=33 duration=600s rows=10000
+2026-12-03 13:08:09 table after c1000_mix11: 10005 3 2 (rows, data MB, index MB)
+2026-12-03 13:08:09 done  c1000_mix11: 30470.6 ops/s, 0 errors
+2026-12-03 13:08:20 start c1000_mix12: clients=1000 (10 pods x 100 on 5 VMs) mix=p1=7,p2=45,p5=45,p4=3 duration=600s rows=10000
+2026-12-03 13:19:56 table after c1000_mix12: 910037 191 96 (rows, data MB, index MB)
+2026-12-03 13:19:56 done  c1000_mix12: 17447.6 ops/s, 0 errors
+2026-12-03 13:20:07 dropped scratch database wlib_test
+2026-12-03 13:20:07 == gcp matrix end (failed: c1000_mix04 )
+ALL_DONE
+---- mix04 rerun (burst start: STAGGER=0 WAVE_GAP=0) ----
+2026-12-03 13:38:22 == gcp matrix start: build=opt VMs=5 pods=10 x 100 mixes=[04] duration=600s rows=10000 server=12.3.3-6380-MariaDB-enterprise-log max_connections=2000
+2026-12-03 13:38:22 start c1000_mix04: clients=1000 (10 pods x 100 on 5 VMs) mix=p4=1 duration=600s rows=10000
+2026-12-03 13:49:35 table after c1000_mix04: 10005 3 2 (rows, data MB, index MB)
+2026-12-03 13:49:35 done  c1000_mix04: 14843.3 ops/s, 0 errors
+2026-12-03 13:49:45 dropped scratch database wlib_test
+2026-12-03 13:49:45 == gcp matrix end (failed: )
+ALL_DONE
