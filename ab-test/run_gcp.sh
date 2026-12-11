@@ -6,6 +6,7 @@
 #   DURATION (600)  MIXSEL ("01 02 03 04 05 07 08 09 10 11 12")  ROWS (10000)  PODS (10)  POD_CLIENTS (100)
 #   EXTRA_ENV: more docker run options for the pods, e.g. "-e WMBE_MYSQL_COMMIT_PIGGYBACK=0"
 #   IMG (wlib-mbe-sql:cloud-opt)  PIGGY (1): WMBE_MYSQL_TX_PIGGYBACK for builds that have it
+#   SSH_USER (ian_ruffell) / SSH_KEY (~/.ssh/google_compute_engine): how to log in to the VMs (gcp_setup.sh creates them)
 #   SKIP_SETUP: set to use the table already in the database (preloaded another way)
 #   WARMUP (0): seconds of warm-up per pod (mbeperf -w), not measured; the server counters are then read over the
 #   window in which all pods are measuring (status/<tag>.window holds its start and end, in epoch seconds)
@@ -13,6 +14,7 @@
 #   STAGGER (2): seconds between starting pods on different VMs;  WAVE_GAP (8): seconds between a VM's 1st and 2nd pod
 DURATION=${DURATION:-600}; WARMUP=${WARMUP:-0}; ROWS=${ROWS:-10000}; PODS=${PODS:-10}; PC=${POD_CLIENTS:-100}
 STAGGER=${STAGGER:-2}; WAVE_GAP=${WAVE_GAP:-8}; OUT=${OUT:?}; DBN=wlib_test; PORT=3306; IMG=${IMG:-wlib-mbe-sql:cloud-opt}; PIGGY=${PIGGY:-1}
+SSH_USER=${SSH_USER:-ian_ruffell}; SSH_KEY=${SSH_KEY:-$HOME/.ssh/google_compute_engine}
 HERE=$(cd "$(dirname "$0")" && pwd); read -r -a VM <<< "${VMS:-35.246.90.41 34.105.166.81 34.147.162.105 34.153.137.189 34.153.166.192}"
 NV=${#VM[@]}
 mixof() { case $1 in 01) echo p1=1;; 02) echo p2=1;; 03) echo p3=1;; 04) echo p4=1;; 05) echo p5=1;; 07) echo p7=1;;
@@ -21,14 +23,14 @@ mixof() { case $1 in 01) echo p1=1;; 02) echo p2=1;; 03) echo p3=1;; 04) echo p4
 MIXSEL=${MIXSEL:-"01 02 03 04 05 07 08 09 10 11 12"}
 STATUS="'Questions','Com_begin','Com_commit','Com_rollback','Com_set_option','Com_stmt_execute','Bytes_received','Bytes_sent','Connections','Max_used_connections','Aborted_connects','Innodb_log_waits','Innodb_os_log_fsyncs','Innodb_row_lock_waits','Innodb_data_fsyncs'"
 URL="mysql://$CLOUD_USER:$CLOUD_PW@$CLOUD_HOST:$PORT/$DBN"
-SSHO=(-i "$HOME/.ssh/google_compute_engine" -o StrictHostKeyChecking=no -o UserKnownHostsFile=/dev/null -o LogLevel=ERROR
+SSHO=(-i "$SSH_KEY" -o StrictHostKeyChecking=no -o UserKnownHostsFile=/dev/null -o LogLevel=ERROR
       -o ConnectTimeout=15 -o ServerAliveInterval=20 -o ControlMaster=auto -o ControlPath=/tmp/mbe-ssh-%h -o ControlPersist=600)
 mkdir -p "$OUT"/logs "$OUT"/status "$OUT"/raw
 scrub() { sed "s|$CLOUD_PW|***|g"; }
 log() { echo "$(date '+%F %T') $*" | tee -a "$OUT/run.log"; }
 # on <vm index> <command...>: run on a VM; the secrets travel over stdin, not the command line
 on() { local i=$1; shift; { printf 'export CLOUD_PW=%q CLOUD_HOST=%q CLOUD_USER=%q URL=%q\n' "$CLOUD_PW" "$CLOUD_HOST" "$CLOUD_USER" "$URL"; echo "$*"; } \
-         | ssh "${SSHO[@]}" ian_ruffell@${VM[$i]} 'bash -s'; }
+         | ssh "${SSHO[@]}" "$SSH_USER@${VM[$i]}" 'bash -s'; }
 dbq() { on 0 "sudo docker run --rm -e MYSQL_PWD=\"\$CLOUD_PW\" mariadb:11.4 mariadb -h \$CLOUD_HOST -P $PORT -u \$CLOUD_USER --ssl --skip-ssl-verify-server-cert -N -e \"$1\" 2>/dev/null"; }
 snap() { dbq "show global status where Variable_name in ($STATUS)" | sort; }
 
