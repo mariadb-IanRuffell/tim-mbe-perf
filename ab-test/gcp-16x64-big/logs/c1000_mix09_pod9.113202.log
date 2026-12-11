@@ -1,0 +1,22 @@
+mbeperf: file=mbeperf-my.mbe.ini rows=10000000 clients=100 rate=unthrottled duration=600s warmup=60s
+mix: p1=33.3% p2=33.3% p3=33.3%  (scan-len=100 p2-new-pct=20 p5-lock=direct imsi-per-imei=3 seed=1 key-offset=8000000000)
+
+Running (warm-up first)...
+
+Results (100 clients, 600.0 s measured)
+
+pattern           ops    ops/s  share%        ok      miss   race    err    late   rows/op
+p1 peek       1345301   2242.1    33.3   1345301         0      0      0       0      1.00
+p2 upsert     1342590   2237.6    33.3   1342590         0      0      0       0      0.80
+p3 generic    1347038   2245.0    33.4   1347038         0      0      0       0      1.00
+total         4034929   6724.8   100.0   4034929         0      0      0       0      0.93
+
+Latency, microseconds. Service: from the start of the operation. Sched: from the time it was due to start
+
+pattern     | svc mean      p50      p90      p99    p99.9       max | sch mean      p50       p99       max
+p1 peek     |   2064.0   1703.9   3407.9   7340.0  18874.4  211807.1 |   2064.0   1703.9    7340.0  211807.1
+p2 upsert   |  40487.4  46137.3  50331.6  67108.9  92274.7  254863.2 |  40487.5  46137.3   67108.9  254863.3
+p3 generic  |   2122.4   1703.9   3407.9   7864.3  18874.4  216246.0 |   2122.4   1703.9    7864.3  216246.0
+total       |  14868.6   2359.3  46137.3  58720.3  83886.1  254863.2 |  14868.6   2359.3   58720.3  254863.3
+
+Rate: unthrottled, achieved 6724.8 ops/s

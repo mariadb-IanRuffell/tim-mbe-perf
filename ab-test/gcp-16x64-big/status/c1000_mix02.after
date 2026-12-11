@@ -1,0 +1,14 @@
+Aborted_connects	95
+Bytes_received	18670179563
+Bytes_sent	30688943433
+Com_begin	25207498
+Com_commit	25207387
+Com_rollback	0
+Com_set_option	10511
+Com_stmt_execute	172696001
+Connections	5407
+Innodb_data_fsyncs	1106737
+Innodb_log_waits	975
+Innodb_row_lock_waits	1233838
+Max_used_connections	1003
+Questions	223127339

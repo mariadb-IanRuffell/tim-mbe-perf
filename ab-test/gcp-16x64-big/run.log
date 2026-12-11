@@ -1,0 +1,42 @@
+2026-12-11 10:06:34 == gcp matrix start: build=opt VMs=5 pods=10 x 100 mixes=[01 02 03 05 07 08 09 10 11 12] duration=600s rows=10000000 server=12.3.3-6380-MariaDB-enterprise-log max_connections=2000
+2026-12-11 10:06:34 start c1000_mix01: clients=1000 (10 pods x 100 on 5 VMs) mix=p1=1 duration=600s rows=10000000
+2026-12-11 10:18:40 table after c1000_mix01: 9889933 1806 728 (rows, data MB, index MB)
+2026-12-11 10:18:40 done  c1000_mix01: 177109.5 ops/s, 0 errors
+2026-12-11 10:18:50 start c1000_mix02: clients=1000 (10 pods x 100 on 5 VMs) mix=p2=1 duration=600s rows=10000000
+2026-12-11 10:30:54 table after c1000_mix02: 14743741 2656 1083 (rows, data MB, index MB)
+2026-12-11 10:30:54 done  c1000_mix02: 35897.9 ops/s, 0 errors
+2026-12-11 10:31:04 start c1000_mix03: clients=1000 (10 pods x 100 on 5 VMs) mix=p3=1 duration=600s rows=10000000
+2026-12-11 10:43:08 table after c1000_mix03: 9885485 1804 727 (rows, data MB, index MB)
+2026-12-11 10:43:08 done  c1000_mix03: 142451.9 ops/s, 0 errors
+2026-12-11 10:43:18 start c1000_mix05: clients=1000 (10 pods x 100 on 5 VMs) mix=p5=1 duration=600s rows=10000000
+2026-12-11 10:55:22 table after c1000_mix05: 9884280 1805 726 (rows, data MB, index MB)
+2026-12-11 10:55:22 done  c1000_mix05: 27725.5 ops/s, 0 errors
+2026-12-11 10:55:32 start c1000_mix07: clients=1000 (10 pods x 100 on 5 VMs) mix=p7=1 duration=600s rows=10000000
+2026-12-11 11:07:36 table after c1000_mix07: 61981169 10590 4278 (rows, data MB, index MB)
+2026-12-11 11:07:36 done  c1000_mix07: 78008.7 ops/s, 0 errors
+2026-12-11 11:07:46 start c1000_mix08: clients=1000 (10 pods x 100 on 5 VMs) mix=p1=49,p2=49,p4=2 duration=600s rows=10000000
+2026-12-11 11:19:50 table after c1000_mix08: 12842981 2453 1002 (rows, data MB, index MB)
+2026-12-11 11:19:50 done  c1000_mix08: 54107.9 ops/s, 0 errors
+2026-12-11 11:20:00 start c1000_mix09: clients=1000 (10 pods x 100 on 5 VMs) mix=p1=33,p2=33,p3=33 duration=600s rows=10000000
+2026-12-11 11:32:04 table after c1000_mix09: 12567702 2315 946 (rows, data MB, index MB)
+2026-12-11 11:32:04 done  c1000_mix09: 65418.4 ops/s, 0 errors
+2026-12-11 11:32:14 start c1000_mix10: clients=1000 (10 pods x 100 on 5 VMs) mix=p1=49,p5=49,p4=2 duration=600s rows=10000000
+2026-12-11 11:44:17 table after c1000_mix10: 9885829 1805 727 (rows, data MB, index MB)
+2026-12-11 11:44:17 done  c1000_mix10: 44620.0 ops/s, 0 errors
+2026-12-11 11:44:27 start c1000_mix11: clients=1000 (10 pods x 100 on 5 VMs) mix=p1=33,p5=33,p3=33 duration=600s rows=10000000
+2026-12-11 11:56:31 table after c1000_mix11: 9886260 1805 727 (rows, data MB, index MB)
+2026-12-11 11:56:31 done  c1000_mix11: 56330.3 ops/s, 0 errors
+2026-12-11 11:56:41 start c1000_mix12: clients=1000 (10 pods x 100 on 5 VMs) mix=p1=7,p2=45,p5=45,p4=3 duration=600s rows=10000000
+2026-12-11 12:08:45 table after c1000_mix12: 11292046 2172 889 (rows, data MB, index MB)
+2026-12-11 12:08:45 done  c1000_mix12: 32316.4 ops/s, 0 errors
+2026-12-11 12:08:56 dropped scratch database wlib_test
+2026-12-11 12:08:56 == gcp matrix end (failed: )
+ALL_DONE
+2026-12-11 12:08:58 == gcp matrix start: build=opt VMs=5 pods=10 x 100 mixes=[04] duration=600s rows=10000000 server=12.3.3-6380-MariaDB-enterprise-log max_connections=2000
+2026-12-11 12:08:58 start c1000_mix04: clients=1000 (10 pods x 100 on 5 VMs) mix=p4=1 duration=600s rows=10000000
+2026-12-11 12:20:44 table after c1000_mix04: 9885915 1807 727 (rows, data MB, index MB)
+2026-12-11 12:20:45 done  c1000_mix04: 27010.6 ops/s, 0 errors
+2026-12-11 12:20:55 dropped scratch database wlib_test
+2026-12-11 12:20:55 == gcp matrix end (failed: )
+ALL_DONE
+FULL_DONE
